@@ -3,11 +3,11 @@
 # Excludes installs and build output so the zip holds only what the skill needs.
 set -eu
 cd "$(dirname "$0")/.."
-out="${1:-dist/threejs-webgpu.zip}"
+out="${1:-dist/threejs-for-llms-skill.zip}"
 mkdir -p "$(dirname "$out")"
 rm -f "$out"
-zip -qr "$out" threejs-webgpu \
-  -x 'threejs-webgpu/assets/project/node_modules/*' \
-     'threejs-webgpu/assets/project/dist/*' \
-     'threejs-webgpu/assets/project/llm/*'
+zip -qr "$out" threejs-for-llms-skill \
+  -x 'threejs-for-llms-skill/assets/project/node_modules/*' \
+     'threejs-for-llms-skill/assets/project/dist/*' \
+     'threejs-for-llms-skill/assets/project/llm/*'
 echo "$out"

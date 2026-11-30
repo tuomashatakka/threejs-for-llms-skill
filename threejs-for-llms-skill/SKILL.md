@@ -1,5 +1,5 @@
 ---
-name: threejs-webgpu
+name: threejs-for-llms-skill
 description: >
   Write, port, review and validate modern vanilla three.js on the node-based stack: WebGPURenderer (with its automatic
   WebGL 2 fallback), TSL shaders, node materials, RenderPipeline post-processing and GPU compute, pinned to three r187

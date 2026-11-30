@@ -1,4 +1,4 @@
-# threejs-webgpu skill
+# threejs-for-llms-skill
 
 A Claude skill for writing, porting, reviewing and validating modern vanilla three.js on the node-based stack:
 `WebGPURenderer` with its WebGL 2 fallback, TSL shaders, node materials, `RenderPipeline` post-processing and GPU
@@ -9,30 +9,31 @@ render and check every output before accepting it.
 
 ## Install
 
-**claude.ai / Claude app:** download `threejs-webgpu.zip` from the latest
+**claude.ai / Claude app:** download `threejs-for-llms-skill.zip` from the latest
 [release](https://github.com/tuomashatakka/threejs-for-llms-skill/releases) (or build it with
-`scripts/package-skill.sh`), then Customize › Skills › + › Create skill › Upload a skill. Turn off `threejs-scenes`
-so the two don't both trigger. Skills enabled there also sync to Claude Code.
+`scripts/package-skill.sh`), then Customize › Skills › + › Create skill › Upload a skill. Turn off `threejs-scenes`,
+and delete any copy installed under the skill's earlier name `threejs-webgpu`, so only one of them triggers. Skills
+enabled there also sync to Claude Code.
 
-**Claude Code only:** copy the `threejs-webgpu/` folder to `~/.claude/skills/` (or a project's `.claude/skills/`).
+**Claude Code only:** copy the `threejs-for-llms-skill/` folder to `~/.claude/skills/` (or a project's `.claude/skills/`).
 
 ## Layout
 
 ```text
-threejs-webgpu/
+threejs-for-llms-skill/
   SKILL.md                 stack block, top mistakes, workflow, module contract, index
   references/              loaded on demand: versions, TSL, geometry, motion, lighting and post,
                            LLM generation, prompt templates, validation, single-file delivery
   assets/project/          verified r187 TypeScript project: 28 src modules, render-check harness,
                            Node logic tests, export dump, single-file builder, example recipe
   assets/reference-frames/ verified frame per quality tier
-scripts/package-skill.sh   builds dist/threejs-webgpu.zip without node_modules or build output
+scripts/package-skill.sh   builds dist/threejs-for-llms-skill.zip without node_modules or build output
 ```
 
 ## Develop
 
 ```sh
-cd threejs-webgpu/assets/project
+cd threejs-for-llms-skill/assets/project
 npm ci
 npm run typecheck && npm run lint && npm test
 npx playwright install chrome && npm run check -- desktop   # headless render check, WebGPU + WebGL 2

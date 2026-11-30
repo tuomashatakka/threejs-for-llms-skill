@@ -1,5 +1,5 @@
 {
-  "name": "threejs-webgpu-reference",
+  "name": "threejs-for-llms-skill-reference",
   "private": true,
   "type": "module",
   "scripts": {

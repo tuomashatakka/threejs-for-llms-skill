@@ -8,7 +8,7 @@ on:
 
 defaults:
   run:
-    working-directory: threejs-webgpu/assets/project
+    working-directory: threejs-for-llms-skill/assets/project
 
 jobs:
   gates:
@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: threejs-webgpu/assets/project/package-lock.json
+          cache-dependency-path: threejs-for-llms-skill/assets/project/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npm run lint
@@ -29,8 +29,8 @@ jobs:
         run: scripts/package-skill.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: threejs-webgpu-skill
-          path: dist/threejs-webgpu.zip
+          name: threejs-for-llms-skill
+          path: dist/threejs-for-llms-skill.zip
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -46,4 +46,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           scripts/package-skill.sh
-          gh release create "$GITHUB_REF_NAME" dist/threejs-webgpu.zip --generate-notes
+          gh release create "$GITHUB_REF_NAME" dist/threejs-for-llms-skill.zip --generate-notes
