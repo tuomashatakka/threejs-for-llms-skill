@@ -1,0 +1,29 @@
+{
+  "name": "threejs-webgpu-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src validate scripts",
+    "test": "esbuild validate/tests/logic.test.ts --bundle --platform=node --format=esm --outfile=dist/tests/logic.test.mjs --log-level=warning && node --test dist/tests/logic.test.mjs",
+    "build:check": "esbuild validate/harness.ts --bundle --format=esm --outfile=dist/harness.js --log-level=warning && cp validate/index.html dist/index.html",
+    "check": "npm run build:check && node validate/render-check.mjs",
+    "build:single": "node scripts/build-single-file.mjs",
+    "exports": "esbuild scripts/dump-tsl-exports.ts --bundle --platform=node --format=esm --outfile=dist/dump-exports.mjs --log-level=warning && node dist/dump-exports.mjs"
+  },
+  "dependencies": {
+    "@tuomashatakka/canvas-loop-framecapper": "1.0.0",
+    "ai": "7.0.186",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tuomashatakka/eslint-config": "4.2.0",
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "playwright": "1.63.0",
+    "typescript": "7.0.2"
+  }
+}

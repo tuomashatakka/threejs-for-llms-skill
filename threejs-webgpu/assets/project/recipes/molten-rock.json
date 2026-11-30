@@ -1,0 +1,27 @@
+{
+  "name": "molten-rock",
+  "description": "Dark basalt with glowing ember pockets that pulse slowly",
+  "base": "standard",
+  "nodes": {
+    "p": { "op": "input", "name": "positionWorld" },
+    "t": { "op": "input", "name": "time" },
+    "cells": { "op": "noise", "kind": "worley", "at": "p", "scale": 0.9 },
+    "sealed": { "op": "smoothstep", "lo": 0, "hi": 0.3, "x": "cells" },
+    "pocket": { "op": "oneMinus", "a": "sealed" },
+    "basalt": { "op": "noise", "kind": "fbm", "at": "p", "scale": 3, "octaves": 5 },
+    "dark": { "op": "color", "hex": "#1b1715" },
+    "ash": { "op": "color", "hex": "#4a403a" },
+    "rock": { "op": "mix", "a": "dark", "b": "ash", "t": "basalt" },
+    "beat": { "op": "mul", "a": "t", "b": 1.2 },
+    "wave": { "op": "sin", "a": "beat" },
+    "pulse": { "op": "add", "a": "wave", "b": 1.6 },
+    "heat": { "op": "uniform", "value": 4, "min": 0, "max": 12 },
+    "lava": { "op": "color", "hex": "#ff5a1f" },
+    "ember": { "op": "mul", "a": "lava", "b": "pocket" },
+    "flicker": { "op": "mul", "a": "pulse", "b": "heat" },
+    "glow": { "op": "mul", "a": "ember", "b": "flicker" },
+    "rough": { "op": "mix", "a": 0.95, "b": 0.4, "t": "pocket" },
+    "height": { "op": "sub", "a": "basalt", "b": "pocket" }
+  },
+  "slots": { "color": "rock", "roughness": "rough", "metalness": 0, "emissive": "glow", "bump": "height" }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>render check</title><link rel="icon" href="data:,"></head>
+<body>
+  <canvas width="1280" height="720"></canvas>
+  <script type="module">
+    import { renderCheck } from './harness.js'
+
+    const errors = []
+    addEventListener('error', event => errors.push(event.message))
+    addEventListener('unhandledrejection', event => errors.push(String(event.reason?.stack ?? event.reason)))
+
+    const query = new URLSearchParams(location.search)
+    try {
+      const result = await renderCheck(document.querySelector('canvas'), query.get('backend'), query.get('tier'))
+      window.report = { ...result, errors }
+    }
+    catch (error) {
+      window.report = { errors: [ ...errors, String(error?.stack ?? error) ] }
+    }
+  </script>
+</body>
+</html>
